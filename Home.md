@@ -14,11 +14,27 @@ BMP 파일 포맷은 다음과 같다.
 |오프셋|크기(byte)|목적|
 |---|---|---|
 |0|2|BMP 파일을 구분하기 위한 매직넘버. `0x424D`가 할당된다. `ASCII`로 `BM`에 해당된다.|
-|2|4|BMP 파일의 총 크기. `file header` + `info header` + `color table` + `pixel data`|
+|2|4|BMP 파일의 총 크기. `file header` + `info header` + `color table` + `pixel data`.|
 |6|2|예약 필드 1.|
 |8|2|예약 필드 2.|
 |10|4|BMP 파일에서 픽셀 데이터의 위치를 나타내는 오프셋.|
 
+- 헤더 크기: 14 bytes
+
 ## BMP Info Header
+|오프셋|크기(byte)|목적|
+|---|---|---|
+|14|4|BMP Info Header의 크기. `40 bytes`|
+|18|4|이미지의 픽셀 너비. `signed integer`.|
+|22|4|이미지의 픽셀 높이. `signed integer`.|
+|26|2|사용하는 색상 레이어의 수. 1로 설정한다.|
+|28|2|픽셀당 비트 수. 비트 수에 따라 표현할 수 있는 색상의 수가 달라진다.|
+|30|4|압축 방식. 미압축 = 0.|
+|34|4|이미지 크기. `4의 배수로 패딩된 너비 * 높이`.|
+|38|4|가로 해상도. `signed integer`.|
+|42|4|세로 해상도. `signed integer`.|
+|46|4|색상 수. $2^{bits per pixel}$.|
+|50|4|중요한 색상 수. 모든 색상이 중요할 경우 0이다.|
+
 ## Color Table
 ## Pixel Data
